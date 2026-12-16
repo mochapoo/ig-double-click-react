@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Double-Click React for Instagram DMs",
+  "version": "1.0.0",
+  "description": "Double-click any message in Instagram web DMs to react to it (❤️ by default).",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.instagram.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Double-Click React",
+    "default_popup": "popup.html"
+  }
+}
