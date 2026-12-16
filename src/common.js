@@ -15,7 +15,6 @@
     themes: true,
     stickers: true,
     doodles: true,
-    themeDebug: false,
   };
   const settings = { ...DEFAULTS };
   const listeners = new Set();

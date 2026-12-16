@@ -11,6 +11,8 @@ html.igx-theme-on [data-igx-out] {
 html.igx-theme-on [data-igx-out] :where(span, div, p) { color: inherit !important; }
 html.igx-theme-on.igx-theme-bg [data-igx-pane] {
   background-color: var(--igx-bg) !important;
+  /* Instagram paints each message row with this; clear it so the tint shows through */
+  --mwp-message-row-background: transparent !important;
   transition: background-color 200ms ease;
 }
 
@@ -101,6 +103,9 @@ html.igx-theme-on.igx-theme-bg [data-igx-pane] {
 }
 .igx-swatch:hover { transform: scale(1.08); }
 .igx-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--igx-surface), 0 0 0 4px var(--igx-accent); }
+
+.igx-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.igx-block { display: block; width: 100%; margin-top: 12px; }
 
 /* stickers */
 .igx-sticker-panel { width: 100%; }

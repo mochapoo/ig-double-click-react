@@ -1,4 +1,4 @@
-const DEFAULTS = { enabled: true, emoji: "❤️", reactions: true, themes: true, stickers: true, doodles: true, themeDebug: false };
+const DEFAULTS = { enabled: true, emoji: "❤️", reactions: true, themes: true, stickers: true, doodles: true };
 const QUICK = ["❤️", "😂", "😮", "😢", "😡", "👍", "🔥", "😍", "👏", "🙏"];
 
 const grid = document.getElementById("grid");

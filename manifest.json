@@ -1,19 +1,19 @@
 {
   "manifest_version": 3,
   "name": "IG Web Plus — reactions, themes, stickers & doodles",
-  "version": "2.0.0",
-  "description": "Makes Instagram web DMs nicer: double-click to react, real chat themes, drag-and-drop stickers and doodles.",
-  "permissions": ["storage"],
-  "host_permissions": ["https://www.instagram.com/*"],
+  "version": "2.1.0",
+  "description": "Makes Instagram web DMs nicer: double-click to react, per-chat themes, drag-and-drop stickers and doodles.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.instagram.com/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://www.instagram.com/*"],
-      "js": ["src/page-hook.js"],
-      "run_at": "document_start",
-      "world": "MAIN"
-    },
-    {
-      "matches": ["https://www.instagram.com/*"],
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
       "js": [
         "src/common.js",
         "src/reactions.js",
@@ -22,7 +22,9 @@
         "src/doodle.js",
         "src/toolbar.js"
       ],
-      "css": ["src/igx.css"],
+      "css": [
+        "src/igx.css"
+      ],
       "run_at": "document_idle"
     }
   ],
