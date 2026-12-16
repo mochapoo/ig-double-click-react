@@ -1,22 +1,32 @@
-// Instagram's quick-reaction row — these are always in the picker.
-const EMOJIS = ["❤️", "😂", "😮", "😢", "😡", "👍"];
+const DEFAULTS = { enabled: true, emoji: "❤️", reactions: true, themes: true, stickers: true, doodles: true, themeDebug: false };
+const QUICK = ["❤️", "😂", "😮", "😢", "😡", "👍", "🔥", "😍", "👏", "🙏"];
 
 const grid = document.getElementById("grid");
-const enabled = document.getElementById("enabled");
+const custom = document.getElementById("custom");
 
-chrome.storage.sync.get({ emoji: "❤️", enabled: true }, (s) => {
-  enabled.checked = s.enabled;
-  for (const e of EMOJIS) {
-    const b = document.createElement("button");
-    b.textContent = e;
-    b.title = `React with ${e}`;
-    b.setAttribute("aria-pressed", String(e === s.emoji));
-    b.onclick = () => {
-      chrome.storage.sync.set({ emoji: e });
-      grid.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    };
-    grid.appendChild(b);
+chrome.storage.sync.get(DEFAULTS, (s) => {
+  for (const box of document.querySelectorAll("input[data-key]")) {
+    box.checked = s[box.dataset.key];
+    box.onchange = () => chrome.storage.sync.set({ [box.dataset.key]: box.checked });
   }
+  renderGrid(s.emoji);
 });
 
-enabled.onchange = () => chrome.storage.sync.set({ enabled: enabled.checked });
+function renderGrid(current) {
+  grid.replaceChildren(
+    ...QUICK.map((e) => {
+      const b = document.createElement("button");
+      b.textContent = e;
+      b.title = `React with ${e}`;
+      b.setAttribute("aria-pressed", String(e === current));
+      b.onclick = () => { chrome.storage.sync.set({ emoji: e }); renderGrid(e); };
+      return b;
+    })
+  );
+  custom.value = QUICK.includes(current) ? "" : current;
+}
+
+custom.onkeydown = (e) => {
+  const v = custom.value.trim();
+  if (e.key === "Enter" && v) { chrome.storage.sync.set({ emoji: v }); renderGrid(v); }
+};
