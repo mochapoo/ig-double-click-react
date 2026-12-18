@@ -10,7 +10,8 @@
   // ---------- settings (chrome.storage.sync) ----------
   const DEFAULTS = {
     enabled: true,
-    emoji: "❤️",
+    emoji: "❤️", // always pinned[0]; kept for older versions
+    pinned: IGX.DEFAULT_PINNED,
     reactions: true,
     themes: true,
     stickers: true,
@@ -24,7 +25,15 @@
 
   IGX.ready = new Promise((resolve) => {
     if (!hasChrome) return resolve();
-    chrome.storage.sync.get(DEFAULTS, (s) => { Object.assign(settings, s); resolve(); });
+    chrome.storage.sync.get(DEFAULTS, (s) => {
+      Object.assign(settings, s);
+      const pinned = IGX.normalizePinned(s.pinned, s.emoji);
+      if (pinned.join() !== String(s.pinned) || pinned[0] !== s.emoji) {
+        Object.assign(settings, { pinned, emoji: pinned[0] });
+        chrome.storage.sync.set({ pinned, emoji: pinned[0] });
+      }
+      resolve();
+    });
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area !== "sync") return;
       const patch = {};
@@ -38,6 +47,8 @@
     if (hasChrome) chrome.storage.sync.set(patch);
     notify(patch);
   };
+  /** The first pinned emoji is the double-click reaction. */
+  IGX.setPinned = (pinned) => IGX.set({ pinned, emoji: pinned[0] });
 
   // ---------- larger local data (chrome.storage.local) ----------
   IGX.local = {

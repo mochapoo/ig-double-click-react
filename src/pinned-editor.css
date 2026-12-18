@@ -1,0 +1,51 @@
+/* "Your reactions" editor — shared by the toolbar panel and the popup. */
+.igx-pe { display: flex; flex-direction: column; min-height: 0; }
+.igx-pe-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.igx-pe-title { font-weight: 600; font-size: 15px; }
+.igx-pe-link {
+  border: 0; background: none; padding: 0;
+  color: var(--igx-accent) !important; font-weight: 600 !important; font-size: 13px !important; cursor: pointer;
+}
+.igx-pe-link[hidden] { display: none; }
+
+.igx-pe-slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.igx-pe-slot {
+  position: relative; aspect-ratio: 1; padding: 0;
+  display: grid; place-items: center;
+  border: 2px solid transparent; border-radius: 50%;
+  background: var(--igx-surface-2); cursor: grab;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+.igx-pe-slot:active { cursor: grabbing; }
+.igx-pe-slot[aria-selected="true"] { border-color: var(--igx-accent); }
+.igx-pe-slot.igx-pe-over { transform: scale(1.12); border-style: dashed; border-color: var(--igx-accent); }
+.igx-pe-slot.igx-pe-dragging { opacity: 0.4; }
+.igx-pe-glyph { font-size: 22px; line-height: 1; }
+.igx-pe-badge {
+  position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
+  padding: 1px 5px; border-radius: 6px;
+  background: var(--igx-accent); color: #fff;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.3; white-space: nowrap;
+}
+.igx-pe-hint { margin: 14px 0 0; font-size: 12px; color: var(--igx-muted); }
+.igx-pe-status { min-height: 16px; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--igx-accent); }
+.igx-pe-search {
+  width: 100%; box-sizing: border-box; margin: 4px 0 8px; padding: 8px 10px;
+  border: 1px solid var(--igx-border); border-radius: 10px;
+  background: var(--igx-surface-2); color: var(--igx-text); font: inherit;
+}
+.igx-pe-grid { max-height: 220px; overflow: hidden auto; overscroll-behavior: contain; margin: 0 -4px; padding: 0 4px; }
+.igx-pe-cat {
+  position: sticky; top: 0; z-index: 1;
+  padding: 6px 0 4px; background: var(--igx-surface);
+  font-size: 12px; font-weight: 600; color: var(--igx-muted);
+}
+.igx-pe-cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; }
+.igx-pe-emoji {
+  aspect-ratio: 1; padding: 0; border: 0; border-radius: 8px;
+  background: transparent; font-size: 22px; line-height: 1; cursor: pointer;
+}
+.igx-pe-emoji:hover { background: var(--igx-surface-2); }
+.igx-pe-emoji[aria-pressed="true"] { background: var(--igx-surface-2); box-shadow: inset 0 0 0 2px var(--igx-accent); }
+.igx-pe-empty { margin: 8px 0; font-size: 12px; color: var(--igx-muted); }
+@media (prefers-reduced-motion: reduce) { .igx-pe-slot { transition: none; } }

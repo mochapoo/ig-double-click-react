@@ -1,32 +1,13 @@
-const DEFAULTS = { enabled: true, emoji: "❤️", reactions: true, themes: true, stickers: true, doodles: true };
-const QUICK = ["❤️", "😂", "😮", "😢", "😡", "👍", "🔥", "😍", "👏", "🙏"];
-
-const grid = document.getElementById("grid");
-const custom = document.getElementById("custom");
+const IGX = window.IGX;
+const DEFAULTS = { enabled: true, emoji: "❤️", pinned: IGX.DEFAULT_PINNED, reactions: true, themes: true, stickers: true, doodles: true };
 
 chrome.storage.sync.get(DEFAULTS, (s) => {
   for (const box of document.querySelectorAll("input[data-key]")) {
     box.checked = s[box.dataset.key];
     box.onchange = () => chrome.storage.sync.set({ [box.dataset.key]: box.checked });
   }
-  renderGrid(s.emoji);
-});
-
-function renderGrid(current) {
-  grid.replaceChildren(
-    ...QUICK.map((e) => {
-      const b = document.createElement("button");
-      b.textContent = e;
-      b.title = `React with ${e}`;
-      b.setAttribute("aria-pressed", String(e === current));
-      b.onclick = () => { chrome.storage.sync.set({ emoji: e }); renderGrid(e); };
-      return b;
-    })
+  const pinned = IGX.normalizePinned(s.pinned, s.emoji);
+  document.getElementById("reactions").append(
+    IGX.pinnedEditor({ pinned, onChange: (p) => chrome.storage.sync.set({ pinned: p, emoji: p[0] }) })
   );
-  custom.value = QUICK.includes(current) ? "" : current;
-}
-
-custom.onkeydown = (e) => {
-  const v = custom.value.trim();
-  if (e.key === "Enter" && v) { chrome.storage.sync.set({ emoji: v }); renderGrid(v); }
-};
+});

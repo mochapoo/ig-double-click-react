@@ -8,30 +8,13 @@
   const { h, settings } = IGX;
   IGX.tools = IGX.tools || [];
 
-  // Default reaction picker lives here: it's tiny and doesn't need its own module.
-  const QUICK = ["❤️", "😂", "😮", "😢", "😡", "👍", "🔥", "😍", "👏", "🙏"];
+  // "Your reactions": pinned emoji, first one is the double-click reaction.
   IGX.tools.push({
     id: "reaction",
-    label: "Default reaction",
+    label: "Your reactions",
     feature: "reactions",
     icon: () => h("span", { class: "igx-emoji-icon" }, settings.emoji),
-    panel: () => {
-      const custom = h("input", {
-        class: "igx-input", placeholder: "Any emoji…", maxlength: "8", "aria-label": "Custom reaction emoji",
-        onkeydown: (e) => {
-          if (e.key === "Enter" && e.target.value.trim()) { IGX.set({ emoji: e.target.value.trim() }); closePanel(); }
-        },
-      });
-      return h("div", {},
-        h("div", { class: "igx-panel-title" }, "Double-click reaction"),
-        h("div", { class: "igx-emoji-grid" },
-          QUICK.map((e) => h("button", {
-            class: "igx-emoji-btn", "aria-pressed": String(e === settings.emoji), title: `React with ${e}`,
-            onclick: () => { IGX.set({ emoji: e }); closePanel(); },
-          }, e))),
-        custom,
-        h("p", { class: "igx-hint" }, "Must be one of your quick reactions in Instagram (you can change those in the app)."));
-    },
+    panel: () => IGX.pinnedEditor({ pinned: settings.pinned, onChange: IGX.setPinned }),
   });
 
   const bar = h("div", { class: "igx-bar", role: "toolbar", "aria-label": "IG Web Plus" });
